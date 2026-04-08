@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VF X CHEATS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#050505;
+--card:#111;
+--border:rgba(255,255,255,0.08);
+--text:#f5f5f5;
+--muted:#aaa;
+--accent:#ffffff;
+}
+
+body{
+background:var(--bg);
+font-family:'Rajdhani',sans-serif;
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+color:var(--text);
+overflow:hidden;
+}
+
+/* PARTICLES */
+canvas{
+position:fixed;
+inset:0;
+z-index:0;
+}
+
+/* CARD */
+.card{
+z-index:2;
+width:360px;
+padding:25px;
+border-radius:18px;
+background:rgba(20,20,20,0.9);
+backdrop-filter:blur(12px);
+border:1px solid var(--border);
+box-shadow:0 0 40px rgba(255,255,255,0.05);
+}
+
+/* TITLE */
+.title{
+text-align:center;
+font-family:'Orbitron';
+font-size:1.5rem;
+letter-spacing:2px;
+margin-bottom:15px;
+text-shadow:0 0 10px rgba(255,255,255,0.3);
+}
+
+/* FEATURES */
+.features{
+list-style:none;
+margin-bottom:20px;
+max-height:280px;
+overflow-y:auto;
+padding-right:5px;
+}
+
+.features li{
+display:flex;
+justify-content:space-between;
+padding:10px;
+margin-bottom:8px;
+border-radius:10px;
+border:1px solid var(--border);
+background:rgba(255,255,255,0.02);
+transition:0.3s;
+}
+
+.features li:hover{
+background:rgba(255,255,255,0.05);
+transform:scale(1.02);
+}
+
+.features span{
+color:#fff;
+font-weight:600;
+font-size:0.9rem;
+opacity:0.8;
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:40px;
+background:#fff;
+color:#000;
+font-family:'Orbitron';
+cursor:pointer;
+position:relative;
+overflow:hidden;
+transition:0.3s;
+}
+
+.btn:hover{
+box-shadow:0 0 20px rgba(255,255,255,0.6);
+transform:scale(1.03);
+}
+
+/* PROGRESS */
+.progress{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.2);
+display:none;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:rgba(0,0,0,0.3);
+}
+
+.label{
+position:relative;
+z-index:2;
+}
+
+/* SCROLLBAR */
+.features::-webkit-scrollbar{
+width:4px;
+}
+.features::-webkit-scrollbar-thumb{
+background:#444;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="card">
+<div class="title">VF X CHEATS</div>
+
+<ul class="features">
+<li>Anti Detection <span>ACTIVE</span></li>
+<li>Realtime Bypass <span>SAFE</span></li>
+<li>Mod Menu <span>LOADED</span></li>
+<li>Auto Update <span>v2-OB53</span></li>
+<li>Hologram VIP <span>SECURED</span></li>
+
+<li>AI Smart Aim <span>PRO</span></li>
+<li>No Recoil System <span>MAX</span></li>
+<li>ESP 360 Vision <span>ENABLED</span></li>
+<li>FPS Boost Engine <span>120FPS</span></li>
+<li>Lag Fix Optimizer <span>STABLE</span></li>
+<li>Device Spoofer <span>HIDDEN</span></li>
+<li>Anti Report Shield <span>ACTIVE</span></li>
+<li>Fast Inject Engine <span>ULTRA</span></li>
+<li>Secure Login System <span>LOCKED</span></li>
+<li>Cloud Config Sync <span>SYNCED</span></li>
+<li>Auto Headshot Assist <span>SMART</span></li>
+<li>Background Protection <span>RUNNING</span></li>
+</ul>
+
+<button class="btn" id="btn" onclick="download()">
+<div class="progress" id="prog">
+<div class="bar" id="bar"></div>
+</div>
+<span class="label" id="text">DOWNLOAD APK</span>
+</button>
+
+</div>
+
+<script>
+function download(){
+const btn=document.getElementById('btn');
+const text=document.getElementById('text');
+const bar=document.getElementById('bar');
+const prog=document.getElementById('prog');
+
+if(btn.dataset.busy)return;
+btn.dataset.busy=1;
+
+prog.style.display='block';
+
+let p=0;
+
+const iv=setInterval(()=>{
+p+=Math.random()*4;
+
+if(p>=100){
+p=100;
+clearInterval(iv);
+
+text.textContent='FINALIZING...';
+
+setTimeout(()=>{
+const a=document.createElement('a');
+a.href='https://www.mediafire.com/file/0vssvb8rks9h829/VF+X+CHEATS+V2.apk/file?dkey=lq9ytpw4fy2&r=1694';
+a.download='VF X CHEATS';
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+text.textContent='✓ DONE';
+
+setTimeout(()=>{
+prog.style.display='none';
+bar.style.width='0%';
+text.textContent='DOWNLOAD APK';
+delete btn.dataset.busy;
+},2000);
+
+},500);
+}
+
+bar.style.width=p+'%';
+text.textContent='DOWNLOADING '+Math.floor(p)+'%';
+
+},80);
+}
+
+/* PARTICLES */
+const c=document.getElementById('bg');
+const ctx=c.getContext('2d');
+
+function resize(){
+c.width=innerWidth;
+c.height=innerHeight;
+}
+resize();
+onresize=resize;
+
+const dots=Array.from({length:50},()=>({
+x:Math.random()*c.width,
+y:Math.random()*c.height,
+v:Math.random()*0.6+0.2
+}));
+
+function draw(){
+ctx.clearRect(0,0,c.width,c.height);
+
+ctx.fillStyle="rgba(255,255,255,0.15)";
+dots.forEach(d=>{
+ctx.beginPath();
+ctx.arc(d.x,d.y,1.5,0,Math.PI*2);
+ctx.fill();
+
+d.y-=d.v;
+if(d.y<0)d.y=c.height;
+});
+
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
